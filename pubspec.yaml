@@ -1,0 +1,74 @@
+name: mp_agencies
+description: "A new Flutter project."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' 
+
+# The following defines the version and build number for your application.
+version: 1.0.0+1
+
+environment:
+  # Using a placeholder for a compatible version for the included dependencies
+  sdk: '>=3.0.0 <4.0.0' 
+
+# Dependencies specify other packages that your package needs in order to work.
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # The following adds the Cupertino Icons font to your application.
+  cupertino_icons: ^1.0.8
+
+  # --- CORE E-COMMERCE APP DEPENDENCIES ---
+  
+  # State Management (Recommended by Google for simple state)
+  provider: ^6.1.2 
+  
+  # Local Database (SQLite) and path utilities
+  sqflite: ^2.3.0
+  path_provider: ^2.1.1 # Needed by sqflite for finding the database path
+
+  # FIX: Added shared_preferences to enable session storage in AuthService/StorageHelper
+  shared_preferences: ^2.2.2 
+
+  # Internationalization and Date/Time Formatting (e.g., for Order History)
+  intl: ^0.18.1
+  
+  # --- ADDED: For picking images from device gallery/camera ---
+  image_picker: ^1.0.7 # Ensure this is a compatible version with your SDK
+
+  # VRO FIX: Added the package to handle image loading, retries, and caching gracefully
+  cached_network_image: ^3.3.1 
+  
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0 # Updated lints to match a modern Flutter version
+
+  # VRO FIX: Package for generating customized launcher icons
+  flutter_launcher_icons: "^0.13.1" 
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+  uses-material-design: true
+
+  # VRO FIX: Add assets section and specify your icon file path
+flutter_launcher_icons:
+  # Disable Android adaptive icons (the ones that add the background circle)
+  android: true
+  
+  # Use dedicated paths for the legacy generation to ensure the image is placed directly
+  image_path_android: "assets/app_icon_source.png"
+  image_path_ios: "assets/app_icon_source.png" # Using the same for simplicity
+  
+  # Ensures the icon is generated for iOS
+  ios: false
+  
+  # Important for custom icon shapes: maintains transparency
+  remove_alpha_channel: true
+  
+  min_sdk_android: 21
